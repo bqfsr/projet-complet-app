@@ -1,0 +1,15 @@
+services:
+  web:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: ["./public:/usr/share/nginx/html:ro"]
+    networks: [altavia-net]
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes: ["pg_altavia_data:/var/lib/postgresql/data"]
+    networks: [altavia-net]
+networks:
+  altavia-net: {}
+volumes:
+  pg_altavia_data: {}
